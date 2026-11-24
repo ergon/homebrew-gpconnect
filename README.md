@@ -23,33 +23,32 @@ rather than a prompt.
 brew update && brew upgrade --cask gpconnect
 ```
 
-## Switching from the old (stash) tap
+## Beta track
 
-One line. The script retargets the tap in place — nothing is uninstalled, the
-VPN stays up, and the app, settings and stored password are untouched. It is
-safe to re-run, and it repairs the states earlier switch attempts got stuck
-in (a jammed rebase, stale stashes, revoked trust):
+Builds land on the beta track before they are released to everyone. Nobody is
+moved onto it: `brew upgrade` only follows the cask you installed, so the
+stable `gpconnect` cask never offers a beta. To opt in, replace the stable
+cask with the beta one (the two cannot be installed together, and the VPN
+drops for the moment between the two commands):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ergon/homebrew-gpconnect/main/migrate.sh | bash
+brew trust --cask ergon/gpconnect/gpconnect@beta
+brew uninstall --cask gpconnect
+brew install --cask gpconnect@beta
 ```
 
-Prefer to read before running? [migrate.sh](migrate.sh) is short and lives in
-this repository.
-
-**Script-free alternative**, plain brew, at the cost of an uninstall/reinstall
-(the VPN drops during it, and the helper usually needs re-approval in Login
-Items afterwards). **The upgrade must come first**: the untap uninstalls the
-app using the cask recorded at its last install, and only 1.4.5 build 2 or
-later is guaranteed to pass that step.
+From then on `brew update && brew upgrade --cask gpconnect@beta` follows the
+betas — and the stable releases too, since a version released to everyone is
+at least as new as any beta of it. To go back:
 
 ```sh
-brew update && brew upgrade --cask gpconnect
-brew untap ergon/gpconnect     # answer yes to uninstalling gpconnect
-brew tap ergon/gpconnect
-brew trust --cask ergon/gpconnect/gpconnect
+brew uninstall --cask gpconnect@beta
 brew install --cask gpconnect
 ```
+
+Betas are listed as pre-releases under
+[Releases](https://github.com/ergon/homebrew-gpconnect/releases); the `.pkg` there installs
+on its own, too.
 
 ## If an upgrade fails
 
