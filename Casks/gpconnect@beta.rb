@@ -1,6 +1,6 @@
 cask "gpconnect@beta" do
-  version "2.0.6,1"
-  sha256 "f84a2004f36c94d92f26b7d9732e26ff4d81649d214a6e79fc2bbc0a73657e0d"
+  version "2.0.7,1"
+  sha256 "b3d839294b2b97bbf07d0b327cd5ba4f855d2d5cfbf68647a1f9aeb5aa6257b2"
 
   url "https://github.com/ergon/homebrew-gpconnect/releases/download/v#{version.csv.first}.#{version.csv.second}/gpconnect-#{version.csv.first}.pkg"
   name "gpconnect (beta)"
