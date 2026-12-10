@@ -1,6 +1,6 @@
 cask "gpconnect" do
-  version "2.0.4,1"
-  sha256 "0e3a4bfc68d76f0b6b3fd51de5417998cb926021d68042915969da3f516fcaf6"
+  version "2.0.9,1"
+  sha256 "f58b95bdde8cf09a8a8275fe2f6e8256c52c92c4c4d177a4e61e3f277f381451"
 
   url "https://github.com/ergon/homebrew-gpconnect/releases/download/v#{version.csv.first}.#{version.csv.second}/gpconnect-#{version.csv.first}.pkg"
   name "gpconnect"
@@ -14,6 +14,12 @@ cask "gpconnect" do
   # A bare symbol already means "this version or newer" — the ">= :ventura" string form is
   # deprecated and warns on every install, twice.
   depends_on macos: :ventura
+
+  # The stable and beta casks install the same package to the same place, and brew's
+  # bookkeeping cannot hold two casks for one app. Switching tracks is an uninstall of
+  # one and an install of the other; this makes brew say so instead of letting the second
+  # install land on top of the first.
+  conflicts_with cask: "gpconnect@beta"
 
   pkg "gpconnect-#{version.csv.first}.pkg"
 
